@@ -1,31 +1,557 @@
 ---
 title: "Dockerização no uspdev"
-subtitle: ""
-date: 2026-12-05
+subtitle: "Docker: do desenvolvimento até à produção"
+date: 2026-12-09
 author: "Thiago Gomes Verissimo"
+title-slide-attributes:
+  data-background-image: img/uspdev.png
+  data-background-size: 27%
+  data-background-position: "right 7% center"
 format:
   revealjs:
-    theme: solarized
-    slide-number: true
+    theme: [default, uspdev.scss]
+    width: 1280
+    height: 720
+    margin: 0.08
+    slide-number: c/t
     transition: fade
-    incremental: true
-    center: true
+    background-transition: fade
+    incremental: false
+    center: false
+    navigation-mode: linear
+    footer: "uspdev · Dockerização"
+    code-line-numbers: false
 ---
 
-## Introdução
+# Quem somos {.divider background-color="#1394AA"}
 
-- Primeiro ponto
-- Segundo ponto
+[01 — história]{.kicker}
 
----
+## USPdev
 
-## Conteúdo
+Profissionais que trabalham **direta ou indiretamente com desenvolvimento** na Universidade de São Paulo, de várias unidades, resolvendo problemas parecidos.
 
-Texto do slide.
+:::::: {.cards}
+::: {.card .c-teal}
+[🤝]{.icon}
 
-<!-- Imagens locais ficam na pasta img/ desta apresentação: -->
-<!-- ![](img/exemplo.png){width=60%} -->
+[Compartilhar]{.t}
 
----
+Código, dicas e soluções entre funcionários de unidades diferentes.
+:::
+::: {.card .c-sky}
+[🛠️]{.icon}
 
-## Obrigado!
+[Colaborar]{.t}
+
+Pacotes e sistemas desenvolvidos em conjunto e abertos no GitHub.
+:::
+::: {.card .c-sun}
+[🎓]{.icon}
+
+[Aprender]{.t}
+
+Hangouts, cursos e eventos gravados no canal do YouTube.
+:::
+::::::
+
+::: {.channels}
+[💬 Telegram]{} [✉️ uspdev@usp.br]{} [🐙 github.com/uspdev]{} [▶️ YouTube]{}
+:::
+
+## Uma linha do tempo
+
+:::::: {.timeline}
+::: {.tl-item style="--c:#1394AA"}
+[abr/2018]{.when}
+
+Primeiro commit do **the_force**, o primeiro pacote Laravel da comunidade
+:::
+::: {.tl-item style="--c:#1394AA"}
+[dez/2018]{.when}
+
+Hangout *Produtividade com Laravel e Docker: Laradock*: a **primeira conversa sobre Docker** no grupo
+:::
+::: {.tl-item style="--c:#63C3D1"}
+[2018–2019]{.when}
+
+`senhaunica-socialite`, `replicado`, `laravel-usp-theme` e outros pacotes compartilhados
+:::
+::: {.tl-item style="--c:#FBB424"}
+[hoje]{.when}
+
+**90+ repositórios** abertos: senha única, replicado, sistemas inteiros…
+:::
+::::::
+
+::: {.callout-box}
+São **8 anos de grupo**. O Docker já apareceu na conversa em 2018, mas só no desenvolvimento. Agora a ideia é usá-lo **também na produção**.
+:::
+
+## O início
+
+::::: {.force}
+::: {}
+![](img/the-force.png)
+:::
+::: {}
+[16/04/2018]{.big-date}
+
+O primeiro pacote Laravel da comunidade: **the_force**.
+
+```bash
+composer require uspdev/the_force
+php artisan use:the_force
+```
+
+Um pacote pequeno que inaugurou o jeito uspdev de trabalhar: [resolver uma vez e compartilhar com todos]{.hl}.
+:::
+:::::
+
+## 8 anos depois… {.nostretch}
+
+::::: {.side}
+::: {.statement}
+[Muita coisa mudou.]{.big}
+
+Mais sistemas, mais unidades usando, mais servidores. E cada um instala PHP, extensões e dependências **do seu jeito**.
+
+[Está na hora de **nos organizarmos com Docker**.]{.hl}
+:::
+::: {}
+![](https://media.giphy.com/media/LmNwrBhejkK9EFP504/giphy.gif)
+:::
+:::::
+
+## Todo projeto, em algum momento… {.nostretch}
+
+::::: {.side}
+::: {.chat}
+::: {.bubble .dev}
+💻 Mas na minha máquina funciona!
+:::
+::: {.bubble .ops}
+🏛️ Então vamos mandar **a sua máquina** para a produção.
+:::
+[E assim nasceu o Docker 🐳]{.punch}
+:::
+::: {}
+![](https://media.giphy.com/media/111ebonMs90YLu/giphy.gif)
+:::
+:::::
+
+# E na produção? {.divider background-color="#63C3D1"}
+
+[02 — deploy]{.kicker}
+
+## O sistema já roda no Docker na minha máquina… e agora? {.meme}
+
+![](https://media.giphy.com/media/a5viI92PAF89q/giphy.gif)
+
+## Como subir uma imagem Docker em produção?
+
+::::::: {.deploy-grid}
+::: {.logo-card style="--i:1"}
+![](img/logos/docker.svg) Docker Swarm
+:::
+::: {.logo-card style="--i:2"}
+![](img/logos/kubernetes.svg) Kubernetes
+:::
+::: {.logo-card style="--i:3"}
+![](img/logos/dokku.png) Dokku
+:::
+::: {.logo-card style="--i:4"}
+![](img/logos/coolify.svg) Coolify
+:::
+::: {.logo-card style="--i:5"}
+![](img/logos/caprover.svg) CapRover
+:::
+::: {.logo-center style="--i:0"}
+[🐳 sua imagem]{.t}
+
+[ghcr.io/uspdev/meu-sistema:1.4.2]{.s}
+:::
+::: {.logo-card style="--i:6"}
+![](img/logos/portainer.svg) Portainer
+:::
+::: {.logo-card style="--i:7"}
+![](img/logos/podman.svg) Podman
+:::
+::: {.logo-card style="--i:8"}
+![](img/logos/nomad.svg) Nomad
+:::
+::: {.logo-card style="--i:9"}
+![](img/logos/redhatopenshift.svg) OpenShift
+:::
+::: {.logo-card style="--i:10"}
+![](img/logos/rancher.svg) Rancher
+:::
+:::::::
+
+::: {.callout-box}
+Há várias opções, e cada unidade escolhe a sua. O que todas têm em comum: [recebem uma **imagem pronta**]{.hl}.
+:::
+
+## Cada unidade, na hora de escolher {.meme}
+
+![](img/memes/meme-botoes.jpg)
+
+## Eu explicando a diferença entre Swarm, Kubernetes, Dokku, Coolify, CapRover… {.meme}
+
+![](https://media.giphy.com/media/l0IylOPCNkiqOgMyA/giphy.gif)
+
+## Então, qual o papel do Dockerfile?
+
+Gerar **uma única imagem** que serve para o desenvolvimento local **e** para a produção.
+
+:::::: {.flow}
+::: {.node}
+[📄]{.icon}
+
+[Dockerfile]{.t}
+
+no repositório
+:::
+::: {.arr}
+→
+:::
+::: {.node .accent}
+[⚙️]{.icon}
+
+[docker build]{.t}
+
+no GitHub, automático a cada **tag**
+:::
+::: {.arr}
+→
+:::
+::: {.node}
+[📦]{.icon}
+
+[registry]{.t}
+
+GHCR (`ghcr.io`)
+:::
+::: {.arr}
+→
+:::
+::: {.node .prod}
+[🚀]{.icon}
+
+[produção]{.t}
+
+`pull` + `run` da tag
+:::
+::: {.arr-down}
+↓
+:::
+::: {.node .dev}
+[💻]{.icon}
+
+[dev local]{.t}
+
+mesmo Dockerfile
+:::
+::: {.dev-note}
+Quem desenvolve roda **a mesma base** que vai para produção. Acabou o "na minha máquina funciona".
+:::
+::::::
+
+## A mesma imagem no meu notebook e na produção {.meme}
+
+![](https://media.giphy.com/media/xT0xeJpnrWC4XWblEk/giphy.gif)
+
+## GHCR: GitHub Container Registry
+
+::::: {.ghcr}
+::: {}
+O "Docker Hub" do GitHub: as imagens ficam **junto do repositório**, em `ghcr.io/uspdev/<sistema>`.
+
+- sem conta nem senha extra: o próprio GitHub Actions publica com o `GITHUB_TOKEN`
+- cada **tag do git** vira uma **tag da imagem**
+- a imagem aparece em *Packages*, na página do repositório
+
+::: {.tagflow}
+\$ git tag 1.4.2 && git push \-\-tags
+
+[→ GitHub Actions roda o docker build]{.y}
+
+→ ghcr.io/uspdev/impressoras:1.4.2
+:::
+:::
+::: {}
+```yaml
+# .github/workflows/docker.yml (resumido)
+on:
+  push:
+    tags: ['*']
+jobs:
+  docker:
+    permissions:
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          push: true
+          tags: ghcr.io/${{ github.repository }}:${{ github.ref_name }}
+```
+:::
+:::::
+
+## `composer install` rodando no boot do container de produção {.meme}
+
+![](https://media.giphy.com/media/NTur7XlVDUdqM/giphy.gif)
+
+[O Packagist caiu, a rede da unidade oscilou, e o container não sobe. Tudo sob controle.]{.caption}
+
+## {.meme}
+
+![](img/memes/meme-drake.jpg)
+
+## Deploy da versão nova? `docker pull`. Deu ruim? Volta a tag. {.meme}
+
+![](https://media.giphy.com/media/3o7btNa0RUYa5E7iiQ/giphy.gif)
+
+# Imagens uspdev {.divider background-color="#1394AA"}
+
+[03 — Docker Hub]{.kicker}
+
+## Eu instalando FreeTDS + `pdo_dblib` na mão pela quinta vez {.meme}
+
+![](https://media.giphy.com/media/HteV6g0QTNxp6/giphy.gif)
+
+## uspdev/uspdev-php-apache
+
+:::::: {.layers-wrap}
+::::: {.layers}
+::: {.layer .l4}
+[seu sistema]{.t}
+
+`COPY` do código + `composer install`
+:::
+::: {.layer .l3}
+[uspdev/uspdev-php-apache]{.t}
+
+a "camada USP": SOAP, Sybase e extensões
+:::
+::: {.layer .l2}
+[php:8.4-apache]{.t}
+
+imagem oficial do PHP
+:::
+::: {.layer .l1}
+[debian]{.t}
+
+sistema base
+:::
+:::::
+::::: {}
+Uma camada sobre a imagem oficial do PHP com **o que a USP precisa**, já instalado:
+
+::: {.chips}
+[soap]{.chip .star} [pdo_dblib (Sybase)]{.chip .star} [FreeTDS / ODBC]{.chip .star} [intl]{.chip} [gd]{.chip} [zip]{.chip} [mbstring]{.chip} [bcmath]{.chip} [pdo_mysql]{.chip} [redis]{.chip} [memcached]{.chip} [composer]{.chip} [mod_rewrite]{.chip}
+:::
+
+::: {.tags}
+`:8.3` `:8.4` `:8.5` `:latest`
+:::
+
+[hub.docker.com/r/uspdev/uspdev-php-apache](https://hub.docker.com/r/uspdev/uspdev-php-apache){.small}
+:::::
+::::::
+
+## `FROM uspdev/uspdev-php-apache` e o replicado já conecta {.meme}
+
+![](https://media.giphy.com/media/3o7TKSjRrfIPjeiVyM/giphy.gif)
+
+## Um Dockerfile de verdade: impressoras {.dense}
+
+```{.dockerfile code-line-numbers="|1|3-11|13-14|16-22|24"}
+FROM uspdev/uspdev-php-apache:8.3
+
+# o que só este sistema precisa: processar PDFs para impressão
+RUN sed -i 's|main|main non-free|' /etc/apt/sources.list.d/debian.sources \
+ && apt-get update && apt-get install -y \
+    ghostscript \
+    icc-profiles \
+    poppler-utils \
+    texlive-extra-utils \
+    parallel \
+    pdftk
+
+RUN sed -i 's|/var/www/html|/var/www/html/public|' \
+    /etc/apache2/sites-available/000-default.conf
+
+USER www-data
+COPY --chown=www-data . .
+
+RUN composer install \
+    --no-dev \
+    --optimize-autoloader \
+    --no-interaction
+
+CMD ["apache2-foreground"]
+```
+
+[A base da USP vem pronta; o sistema só acrescenta o que é **dele**. [github.com/uspdev/impressoras](https://github.com/uspdev/impressoras)]{.muted .small}
+
+# docker compose {.divider background-color="#FBB424" .dark-text}
+
+[04 — desenvolvimento]{.kicker}
+
+## docker-compose.yml: só para desenvolvimento
+
+::::: {.vs}
+::: {.good}
+[💻 Na sua máquina]{.head}
+
+O compose sobe o sistema e **injeta a USP** no ambiente de desenvolvimento:
+
+- **senhaunica-faker**: simula o login da Senha Única (entre como `111111`)
+- **mailpit**: captura os e-mails enviados
+- **mariadb** + **phpmyadmin**
+- **selenium**: testes de navegador com Dusk
+
+```bash
+SENHAUNICA_KEY=faker
+SENHAUNICA_DEV="http://auth.local:3141/wsusuario/oauth"
+```
+:::
+::: {style="background:#f4f8fa;border:2px solid #dbe6ec"}
+[🏛️ Na produção]{.head style="color:#14212b"}
+
+Cada unidade resolve **do seu jeito**:
+
+- Senha Única de verdade
+- banco de dados da unidade
+- servidor de e-mail institucional
+- armazenamento e backups
+- proxy reverso e HTTPS
+
+[O compose **não** vai para produção. Só a imagem vai.]{.hl}
+:::
+:::::
+
+## Exemplo: impressoras, pronto para desenvolver
+
+::::::: {.svcs}
+::: {.svc .app}
+[impressoras]{.n}
+
+o sistema · [:8000]{.port}
+:::
+::: {.svc .usp}
+[senhaunica-faker]{.n}
+
+login USP falso · [:3141]{.port}
+:::
+::: {.svc .usp}
+[cups]{.n}
+
+servidor de impressão · [:8631]{.port}
+:::
+::: {.svc .usp}
+[mailpit]{.n}
+
+caixa de e-mails · [:8025]{.port}
+:::
+::: {.svc}
+[mariadb]{.n}
+
+banco de dados
+:::
+::: {.svc}
+[phpmyadmin]{.n}
+
+olhar o banco · [:8081]{.port}
+:::
+::: {.svc}
+[selenium]{.n}
+
+testes Dusk · [:7900]{.port}
+:::
+::: {.svc}
+[mariadb_data]{.n}
+
+volume: dados persistem
+:::
+:::::::
+
+::: {.legend}
+[]{} serviços que simulam o ambiente da USP
+:::
+
+::: {.run}
+```bash
+git clone https://github.com/uspdev/impressoras && cd impressoras
+echo "127.0.0.1 auth.local" | sudo tee -a /etc/hosts   # por causa do oAuth da Senha Única
+docker compose up --build
+```
+:::
+
+## Eu procurando o container do MySQL no servidor de produção {.meme}
+
+![](https://media.giphy.com/media/9J7tdYltWyXIY/giphy.gif)
+
+[Ele não está lá. O banco é da unidade.]{.caption}
+
+## Resumindo
+
+:::::: {.cards}
+::: {.card .c-teal}
+[📄]{.icon}
+
+[Dockerfile]{.t}
+
+Gera **uma imagem** para o desenvolvimento local e para a produção, a partir da `uspdev-php-apache`.
+:::
+::: {.card .c-sky}
+[🚀]{.icon}
+
+[Produção]{.t}
+
+Cada tag gera uma imagem no **GHCR**. A produção só faz `pull` dela.
+:::
+::: {.card .c-sun}
+[🧩]{.icon}
+
+[docker compose]{.t}
+
+Só para o desenvolvimento, com Senha Única fake, e-mail e banco. Na produção, cada unidade resolve.
+:::
+::::::
+
+::: {.callout-box}
+Comece pelo `FROM uspdev/uspdev-php-apache` e [não reinstale SOAP e Sybase de novo]{.hl} 😉
+:::
+
+## Quando o deploy vira só trocar a tag {.meme}
+
+![](https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif)
+
+## Obrigado! {.thanks .nostretch}
+
+::::: {.thanks-grid}
+::: {.gif}
+![](https://media.giphy.com/media/26gsjCZpPolPr3sBy/giphy.gif)
+:::
+::: {.logo}
+![](img/uspdev.png)
+
+::: {.links}
+[github.com/uspdev](https://github.com/uspdev)
+
+[uspdev.github.io](https://uspdev.github.io)
+
+[hub.docker.com/u/uspdev](https://hub.docker.com/u/uspdev)
+
+uspdev@usp.br
+:::
+:::
+:::::

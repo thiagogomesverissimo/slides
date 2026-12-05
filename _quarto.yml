@@ -2,6 +2,9 @@ project:
   type: website
   output-dir: _site
 
+lang: pt-BR
+date-format: "DD/MM/YYYY"
+
 format:
   revealjs:
     theme: simple

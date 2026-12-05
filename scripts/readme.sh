@@ -19,8 +19,11 @@ lista="$(
   find slides -path 'slides/_*' -prune -o -type f \( -name '*.qmd' -o -name '*.md' \) -print | while read -r f; do
     titulo="$(campo "$f" title)"; data="$(campo "$f" date)"
     html="${f%.*}.html"; [[ "$(basename "$f")" == index.* ]] && html="$(dirname "$f")/"
+    data_br=""; [[ "$data" =~ ^([0-9]{4})-([0-9]{2})-([0-9]{2}) ]] && \
+      data_br="${BASH_REMATCH[3]}/${BASH_REMATCH[2]}/${BASH_REMATCH[1]}"
+    # a data ISO na 1ª coluna serve só para ordenar; no README aparece dd/mm/aaaa
     printf '%s\t- [%s](%s/%s)%s\n' "${data:-0000}" "${titulo:-$(basename "$(dirname "$f")")}" \
-      "$BASE_URL" "$html" "${data:+ — $data}"
+      "$BASE_URL" "$html" "${data_br:+ — $data_br}"
   done | sort -r | cut -f2-
 )"
 

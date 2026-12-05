@@ -29,15 +29,9 @@ docker compose up preview
 docker compose up --build site
 ```
 
-Os arquivos são criados com o seu usuário (UID/GID 1000 por padrão). Se o seu for outro:
-`UID=$(id -u) GID=$(id -g) docker compose run --rm nova "Título"`.
-
-A lista abaixo é atualizada automaticamente ao criar uma apresentação. Se você mudar
-o título/data de uma existente ou apagar alguma, atualize com `scripts/readme.sh`.
-
 ## Apresentações
 
 <!-- APRESENTACOES:INICIO -->
-- [Dockerização no uspdev](https://thiagogomesverissimo.github.io/slides/slides/2026/dockerizacao-no-uspdev/) — 2026-12-05
-- [TI FFLCH](https://thiagogomesverissimo.github.io/slides/slides/2026/ti-fflch/) — 2026-03-06
+- [Dockerização no uspdev](https://thiagogomesverissimo.github.io/slides/slides/2026/dockerizacao-no-uspdev/) — 09/12/2026
+- [TI FFLCH](https://thiagogomesverissimo.github.io/slides/slides/2026/ti-fflch/) — 06/03/2026
 <!-- APRESENTACOES:FIM -->

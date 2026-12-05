@@ -1,0 +1,29 @@
+<%
+// Agrupa as apresentações pelo ano (a data já vem formatada como DD/MM/AAAA)
+const grupos = {};
+for (const item of items) {
+const m = String(item.date ?? '').match(/(\d{4})/);
+const ano = m ? m[1] : 'Sem data';
+if (!grupos[ano]) grupos[ano] = [];
+grupos[ano].push(item);
+}
+const anos = Object.keys(grupos).sort((a, b) => b.localeCompare(a));
+%>
+<% for (const ano of anos) { %>
+<section class="ano">
+<header class="ano-cabecalho">
+<h2 class="ano-titulo"><%= ano %></h2>
+<span class="ano-qtd"><%= grupos[ano].length %> <%= grupos[ano].length > 1 ? 'apresentações' : 'apresentação' %></span>
+</header>
+<div class="ano-grid">
+<% for (const item of grupos[ano]) { %>
+<a class="slide-card" href="<%- item.path %>">
+<span class="slide-card-data"><%= item.date %></span>
+<span class="slide-card-titulo"><%= item.title %></span>
+<% if (item.subtitle) { %><span class="slide-card-sub"><%= item.subtitle %></span><% } %>
+<span class="slide-card-abrir">Abrir apresentação <span aria-hidden="true">→</span></span>
+</a>
+<% } %>
+</div>
+</section>
+<% } %>

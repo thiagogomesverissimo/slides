@@ -1,11 +1,21 @@
 ---
 title: Apresentações
-format: html
+title-block-style: none
+page-layout: full
+format:
+  html:
+    css: home.css
 listing:
   contents: slides
-  type: grid
+  template: _listagem-por-ano.ejs
   sort: "date desc"
-  fields: [title, date]
+  fields: [title, subtitle, date]
 ---
 
-Apresentações de Thiago Gomes Veríssimo
+::: {.hero}
+[Thiago Gomes Veríssimo]{.hero-kicker}
+
+# Apresentações
+
+Slides de palestras, cursos e reuniões, organizados por ano.
+:::

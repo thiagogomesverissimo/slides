@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap');
+
+:root {
+  --ink: #14212b;
+  --muted: #5b6b78;
+  --line: #e3ecf1;
+  --paper: #f4f8fa;
+  --accent: #1394AA;
+  --accent-2: #63C3D1;
+  --accent-3: #FBB424;
+}
+
+body {
+  background: #fff;
+  color: var(--ink);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* largura confortável, centralizada */
+#quarto-content main { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 16px; box-sizing: border-box; }
+
+/* ---------- Topo ---------- */
+.hero {
+  padding: 56px 0 40px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+.hero::after {
+  content: "";
+  position: absolute; left: 0; bottom: -3px;
+  width: 120px; height: 5px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+}
+.hero h1 {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin: 8px 0 12px;
+  border: none;
+}
+.hero p { color: var(--muted); font-size: 1.1rem; margin: 0; }
+.hero-kicker {
+  font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ---------- Ano ---------- */
+.ano { margin: 40px 0 8px; }
+.ano-cabecalho {
+  display: flex; align-items: baseline; gap: 14px;
+  margin-bottom: 18px;
+}
+.ano-titulo {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+  margin: 0; border: none; padding: 0;
+  color: var(--ink);
+}
+.ano-qtd {
+  font-size: .85rem; color: var(--muted);
+  background: var(--paper); border: 1px solid var(--line);
+  padding: 2px 10px; border-radius: 999px;
+}
+
+/* ---------- Cartões ---------- */
+.ano-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 18px;
+}
+.slide-card {
+  display: flex; flex-direction: column; gap: 6px; min-width: 0;
+  padding: 22px 22px 18px;
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--accent);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.ano-grid > p { margin: 0; display: flex; }  /* o Pandoc envolve cada cartão num <p> */
+.ano-grid > p > .slide-card { flex: 1; }
+.ano-grid > p:nth-child(3n+2) .slide-card { border-top-color: var(--accent-2); }
+.ano-grid > p:nth-child(3n+3) .slide-card { border-top-color: var(--accent-3); }
+.slide-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px -20px rgba(20, 33, 43, .35);
+  color: var(--ink);
+}
+.slide-card-data { font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.slide-card-titulo {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-weight: 700; font-size: 1.3rem; line-height: 1.2; letter-spacing: -0.01em;
+}
+.slide-card-sub { color: var(--muted); font-size: .95rem; line-height: 1.4; }
+.slide-card-abrir {
+  margin-top: auto; padding-top: 12px;
+  font-size: .85rem; font-weight: 600; color: var(--accent);
+}
+.slide-card:hover .slide-card-abrir span { margin-left: 4px; }
+
+@media (max-width: 600px) {
+  .hero { padding: 32px 0 28px; }
+  .ano-titulo { font-size: 1.6rem; }
+}
+
+/* o topo próprio (.hero) substitui o título padrão do Quarto */
+#title-block-header, header.quarto-title-block { display: none; }
