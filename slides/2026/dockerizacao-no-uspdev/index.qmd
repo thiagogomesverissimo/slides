@@ -123,6 +123,101 @@ Mais sistemas, mais unidades usando, mais servidores. E cada um instala PHP, ext
 :::
 :::::
 
+## O problema que queremos resolver
+
+Os sistemas do uspdev são **genéricos**: o mesmo código roda em qualquer unidade. Mas cada unidade tem a **sua** infraestrutura.
+
+::: {.repo}
+[uspdev/sistema-x]{.t} ganhou novas features no GitHub e precisa de um Laravel mais novo
+:::
+
+::: {.fan}
+↙ ↓ ↘
+:::
+
+:::::: {.units}
+::: {.unit .ok}
+[Unidade A]{.u}
+
+[PHP 8.4]{.php}
+
+Já atualizou o PHP e quer o Laravel novo… mas **não pode**, porque as outras unidades ainda estão no 8.2.
+:::
+::: {.unit .old}
+[Unidade B]{.u}
+
+[PHP 8.2]{.php}
+
+Não recebe as features novas até atualizar a infraestrutura local.
+:::
+::: {.unit .old}
+[Unidade C]{.u}
+
+[PHP 8.2]{.php}
+
+O servidor é **compartilhado** com outros sistemas: atualizar o PHP significa mexer em todos eles.
+:::
+::::::
+
+::: {.callout-box}
+Resultado: toda atualização precisava ser [**combinada com todo mundo**]{.hl}.
+:::
+
+## Eu tentando descobrir quando todas as unidades vão estar no PHP 8.4 {.meme}
+
+![](https://media.giphy.com/media/3o7btPCcdNniyf0ArS/giphy.gif)
+
+## Com Docker
+
+::::: {.ba}
+::: {.before}
+[Antes]{.head}
+
+1. o sistema precisa de PHP ou Laravel mais novo
+2. cada unidade atualiza o **servidor** dela
+3. o servidor é compartilhado: outros sistemas são afetados
+4. quem não consegue atualizar fica para trás
+:::
+::: {.after}
+[Com Docker]{.head}
+
+```diff
+- FROM uspdev/uspdev-php-apache:8.2
++ FROM uspdev/uspdev-php-apache:8.4
+```
+
+1. muda a versão **no Dockerfile** e atualiza o Laravel
+2. cria uma tag: a imagem nova é gerada
+3. todas as unidades fazem um simples `docker pull`
+
+[O PHP de cada sistema fica **dentro da imagem**, sem disputar o servidor com os outros.]{.hl}
+:::
+:::::
+
+## Por que padronizar?
+
+Nossos sistemas são **compartilhados entre unidades**, então todos precisam usar o Docker do mesmo jeito. O modelo proposto segue o **padrão de mercado em projetos open source**:
+
+:::::: {.rules}
+::: {.rule style="--c:#1394AA"}
+[Dockerfile]{.from}
+
+[→]{.arrow} gera a **imagem**
+:::
+::: {.rule style="--c:#63C3D1"}
+[imagem]{.from}
+
+[→]{.arrow} vai para a **produção**
+:::
+::: {.rule style="--c:#FBB424"}
+[docker-compose.yml]{.from}
+
+[→]{.arrow} sobe o ambiente de **desenvolvimento** e documenta o que a produção precisa para funcionar
+
+[mas não vai para a produção]{.no}
+:::
+::::::
+
 ## Todo projeto, em algum momento… {.nostretch}
 
 ::::: {.side}
@@ -529,6 +624,18 @@ Só para o desenvolvimento, com Senha Única fake, e-mail e banco. Na produção
 
 ::: {.callout-box}
 Comece pelo `FROM uspdev/uspdev-php-apache` e [não reinstale SOAP e Sybase de novo]{.hl} 😉
+:::
+
+## Como chegamos aqui
+
+Para implementar esse modelo, as etapas foram:
+
+::: {.steps}
+1. **Abstrair o PHP + Apache** em uma imagem nossa: `uspdev/uspdev-php-apache`
+2. **Abstrair os serviços da USP** em imagens fake: senhaunica-faker e replicado faker [faltam wsfoto, boleto e pix]{.todo}
+3. **Identificar os serviços** que os sistemas exigem e colocá-los em **todos** os `docker-compose.yml`
+4. **Gerar as imagens de produção**: optamos por gerar só na **criação de tags**
+5. **Publicar no GitHub**: optamos pelo **GHCR** (Packages)
 :::
 
 ## Quando o deploy vira só trocar a tag {.meme}

@@ -343,3 +343,70 @@ $selection-bg: $sun;
 .reveal .node.accent strong { color: $sun; }
 .reveal .node.prod strong { color: $sky; }
 .reveal section.dense pre code { font-size: .95em; line-height: 1.2; }
+
+// ---------- O problema: unidades ----------
+.units { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: .5em; }
+.unit {
+  border-radius: 16px; padding: 16px 18px; font-size: .58em; line-height: 1.4; text-align: left;
+  background: $paper; border: 2px solid #dbe6ec;
+  p { margin: 0 0 .3em; }
+  .u { font-family: $presentation-heading-font; font-weight: 700; font-size: 1.35em; color: $ink; }
+  .php { display: inline-block; font-family: $font-family-monospace; font-weight: 600; font-size: .95em;
+         padding: 2px 10px; border-radius: 999px; margin: .2em 0 .5em; }
+  &.ok  .php { background: #dff5ee; color: #138a6b; }
+  &.old .php { background: #fdecea; color: #c0392b; }
+}
+.repo {
+  margin: 0 auto .2em; max-width: 70%;
+  background: $ink; color: #fff; border-radius: 14px; padding: 12px 20px;
+  font-size: .6em; text-align: center;
+  p { margin: 0; }
+  .t { font-family: $font-family-monospace; color: $sun; font-weight: 600; }
+}
+.fan { text-align: center; color: $muted; font-size: .9em; line-height: 1; margin: .1em 0; }
+
+// ---------- Antes / depois ----------
+.ba { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.ba > div { border-radius: 18px; padding: 18px 22px; font-size: .66em; text-align: left; }
+.ba ol, .ba ul { margin: .4em 0 0 1.1em; }
+.ba li { margin-bottom: .35em; }
+.ba pre { font-size: .82em; margin: .5em 0; }
+.ba .before { background: #fdf1f0; border: 2px solid #f3c7c2; }
+.ba .after  { background: #eef9f6; border: 2px solid #b8e6da; }
+.ba .head { font-family: $presentation-heading-font; font-weight: 700; font-size: 1.3em; margin-bottom: .2em; }
+.ba .before .head { color: #c0392b; }
+.ba .after .head  { color: #138a6b; }
+
+// ---------- Padrão: 3 regras ----------
+.rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: .4em; }
+.rule {
+  border-radius: 18px; padding: 20px 22px; text-align: left; font-size: .66em; line-height: 1.4;
+  background: $paper; border-top: 6px solid var(--c, #{$teal});
+  p { margin: 0 0 .4em; }
+  .from { font-family: $font-family-monospace; font-weight: 600; font-size: 1.05em; color: $ink; }
+  .arrow { color: var(--c, #{$teal}); font-weight: 700; }
+  .no { color: #c0392b; font-weight: 600; }
+}
+
+// ---------- Etapas ----------
+.steps { list-style: none; margin: .3em 0 0; padding: 0; counter-reset: s; font-size: .7em; text-align: left; }
+.steps li {
+  counter-increment: s; position: relative; padding: 10px 14px 10px 64px; margin-bottom: 10px;
+  background: $paper; border-radius: 14px; line-height: 1.35;
+}
+.steps li::before {
+  content: counter(s); position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  width: 36px; height: 36px; border-radius: 50%; background: $teal; color: #fff;
+  font-family: $presentation-heading-font; font-weight: 700; display: grid; place-items: center;
+}
+.steps li:nth-child(2)::before { background: $sky; }
+.steps li:nth-child(3)::before { background: $sun; color: $ink; }
+.steps li:nth-child(4)::before { background: $teal; }
+.steps li:nth-child(5)::before { background: $ink; }
+.steps .todo { display: inline-block; margin-left: 6px; font-size: .85em; padding: 1px 10px; border-radius: 999px;
+               background: rgba($sun, .25); border: 1px solid $sun; }
+.reveal .rule { font-size: .82em; } .reveal .rule .from { font-size: 1.15em; }
+.reveal .steps { font-size: .85em; }
+.reveal .steps ol { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.reveal .steps li { padding: 14px 18px 14px 70px; margin-bottom: 12px; }
+.reveal .steps code { white-space: nowrap; }
