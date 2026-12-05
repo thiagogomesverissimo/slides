@@ -1,0 +1,36 @@
+# Uso (sem precisar instalar o Quarto):
+#   docker compose run --rm nova "Título da apresentação"
+#   docker compose up preview      -> http://localhost:4200 (recarrega ao salvar)
+#   docker compose up --build site -> http://localhost:8080 (imagem final, igual à publicada)
+
+x-quarto: &quarto
+  build:
+    context: .
+    target: quarto
+  image: slides-quarto
+  user: "${UID:-1000}:${GID:-1000}"   # arquivos criados ficam com o seu usuário
+  volumes:
+    - .:/src
+
+services:
+  nova:
+    <<: *quarto
+    entrypoint: ["scripts/nova.sh"]
+    profiles: [tools]
+
+  render:
+    <<: *quarto
+    command: ["quarto", "render"]
+    profiles: [tools]
+
+  preview:
+    <<: *quarto
+    command: ["quarto", "preview", "--host", "0.0.0.0", "--port", "4200", "--no-browser"]
+    ports:
+      - "4200:4200"
+
+  site:
+    build: .
+    image: slides
+    ports:
+      - "8080:80"

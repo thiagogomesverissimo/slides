@@ -1,0 +1,31 @@
+---
+title: "__TITULO__"
+subtitle: ""
+date: __DATA__
+author: "Thiago Gomes Verissimo"
+format:
+  revealjs:
+    theme: solarized
+    slide-number: true
+    transition: fade
+    incremental: true
+    center: true
+---
+
+## Introdução
+
+- Primeiro ponto
+- Segundo ponto
+
+---
+
+## Conteúdo
+
+Texto do slide.
+
+<!-- Imagens locais ficam na pasta img/ desta apresentação: -->
+<!-- ![](img/exemplo.png){width=60%} -->
+
+---
+
+## Obrigado!

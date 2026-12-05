@@ -1,0 +1,7 @@
+.git
+.github
+.quarto
+_site
+Dockerfile
+docker-compose.yml
+.dockerignore
