@@ -304,6 +304,7 @@ $selection-bg: $sun;
 }
 
 // ---------- GHCR ----------
+.flow.five { grid-template-columns: 1fr 44px 1fr 44px 1fr 44px 1fr 44px 1fr; }
 .ghcr { display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px; align-items: start; font-size: .72em; text-align: left; }
 .ghcr ul { margin: .3em 0 0 1em; }
 .ghcr li { margin-bottom: .45em; }

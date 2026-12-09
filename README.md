@@ -25,6 +25,9 @@ docker compose run --rm nova "Minha apresentação"
 # pré-visualizar com recarga automática ao salvar -> http://localhost:4200
 docker compose up preview
 
+# reiniciar o preview (se não atualizar sozinho)
+docker compose restart preview
+
 # gerar a imagem final (a mesma publicada) e servir -> http://localhost:8080
 docker compose up --build site
 ```

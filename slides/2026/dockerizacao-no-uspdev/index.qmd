@@ -59,6 +59,26 @@ Hangouts, cursos e eventos gravados no canal do YouTube.
 [💬 Telegram]{} [✉️ uspdev@usp.br]{} [🐙 github.com/uspdev]{} [▶️ YouTube]{}
 :::
 
+## O início
+
+::::: {.force}
+::: {}
+![](img/the-force.png)
+:::
+::: {}
+[16/04/2018]{.big-date}
+
+O primeiro pacote Laravel da comunidade: **the_force**.
+
+```bash
+composer require uspdev/the_force
+php artisan use:the_force
+```
+
+Um pacote pequeno que inaugurou o jeito uspdev de trabalhar: [resolver uma vez e compartilhar com todos]{.hl}.
+:::
+:::::
+
 ## Uma linha do tempo
 
 :::::: {.timeline}
@@ -88,26 +108,6 @@ Hangout *Produtividade com Laravel e Docker: Laradock*: a **primeira conversa so
 São **8 anos de grupo**. O Docker já apareceu na conversa em 2018, mas só no desenvolvimento. Agora a ideia é usá-lo **também na produção**.
 :::
 
-## O início
-
-::::: {.force}
-::: {}
-![](img/the-force.png)
-:::
-::: {}
-[16/04/2018]{.big-date}
-
-O primeiro pacote Laravel da comunidade: **the_force**.
-
-```bash
-composer require uspdev/the_force
-php artisan use:the_force
-```
-
-Um pacote pequeno que inaugurou o jeito uspdev de trabalhar: [resolver uma vez e compartilhar com todos]{.hl}.
-:::
-:::::
-
 ## 8 anos depois… {.nostretch}
 
 ::::: {.side}
@@ -119,7 +119,7 @@ Mais sistemas, mais unidades usando, mais servidores. E cada um instala PHP, ext
 [Está na hora de **nos organizarmos com Docker**.]{.hl}
 :::
 ::: {}
-![](https://media.giphy.com/media/LmNwrBhejkK9EFP504/giphy.gif)
+![](img/gifs/LmNwrBhejkK9EFP504.gif)
 :::
 :::::
 
@@ -165,7 +165,7 @@ Resultado: toda atualização precisava ser [**combinada com todo mundo**]{.hl}.
 
 ## Eu tentando descobrir quando todas as unidades vão estar no PHP 8.4 {.meme}
 
-![](https://media.giphy.com/media/3o7btPCcdNniyf0ArS/giphy.gif)
+![](img/gifs/3o7btPCcdNniyf0ArS.gif)
 
 ## Com Docker
 
@@ -173,10 +173,10 @@ Resultado: toda atualização precisava ser [**combinada com todo mundo**]{.hl}.
 ::: {.before}
 [Antes]{.head}
 
-1. o sistema precisa de PHP ou Laravel mais novo
-2. cada unidade atualiza o **servidor** dela
-3. o servidor é compartilhado: outros sistemas são afetados
-4. quem não consegue atualizar fica para trás
+1. o sistema pede um PHP mais novo
+2. cada unidade atualiza o **servidor**
+3. e pode quebrar os outros sistemas
+4. quem não atualiza fica para trás
 :::
 ::: {.after}
 [Com Docker]{.head}
@@ -189,14 +189,12 @@ Resultado: toda atualização precisava ser [**combinada com todo mundo**]{.hl}.
 1. muda a versão **no Dockerfile** e atualiza o Laravel
 2. cria uma tag: a imagem nova é gerada
 3. todas as unidades fazem um simples `docker pull`
-
-[O PHP de cada sistema fica **dentro da imagem**, sem disputar o servidor com os outros.]{.hl}
 :::
 :::::
 
 ## Por que padronizar?
 
-Nossos sistemas são **compartilhados entre unidades**, então todos precisam usar o Docker do mesmo jeito. O modelo proposto segue o **padrão de mercado em projetos open source**:
+Nossos sistemas são **compartilhados entre unidades**, então todos precisam usar a **imagem Docker** com o **mesmo paradigma**. O modelo proposto segue o **padrão de mercado em projetos open source**:
 
 :::::: {.rules}
 ::: {.rule style="--c:#1394AA"}
@@ -228,10 +226,12 @@ Nossos sistemas são **compartilhados entre unidades**, então todos precisam us
 ::: {.bubble .ops}
 🏛️ Então vamos mandar **a sua máquina** para a produção.
 :::
-[E assim nasceu o Docker 🐳]{.punch}
+::: {.callout-box}
+No uspdev, até então colocávamos o **código** em produção. Agora vamos colocar a **imagem** em produção: uma **mudança de paradigma**.
+:::
 :::
 ::: {}
-![](https://media.giphy.com/media/111ebonMs90YLu/giphy.gif)
+![](img/gifs/111ebonMs90YLu.gif)
 :::
 :::::
 
@@ -241,7 +241,7 @@ Nossos sistemas são **compartilhados entre unidades**, então todos precisam us
 
 ## O sistema já roda no Docker na minha máquina… e agora? {.meme}
 
-![](https://media.giphy.com/media/a5viI92PAF89q/giphy.gif)
+![](img/gifs/a5viI92PAF89q.gif)
 
 ## Como subir uma imagem Docker em produção?
 
@@ -293,7 +293,7 @@ Há várias opções, e cada unidade escolhe a sua. O que todas têm em comum: [
 
 ## Eu explicando a diferença entre Swarm, Kubernetes, Dokku, Coolify, CapRover… {.meme}
 
-![](https://media.giphy.com/media/l0IylOPCNkiqOgMyA/giphy.gif)
+![](img/gifs/l0IylOPCNkiqOgMyA.gif)
 
 ## Então, qual o papel do Dockerfile?
 
@@ -354,54 +354,90 @@ Quem desenvolve roda **a mesma base** que vai para produção. Acabou o "na minh
 
 ## A mesma imagem no meu notebook e na produção {.meme}
 
-![](https://media.giphy.com/media/xT0xeJpnrWC4XWblEk/giphy.gif)
+![](img/gifs/xT0xeJpnrWC4XWblEk.gif)
 
-## GHCR: GitHub Container Registry
+## Do commit à produção, com o GitHub Actions
 
-::::: {.ghcr}
-::: {}
-O "Docker Hub" do GitHub: as imagens ficam **junto do repositório**, em `ghcr.io/uspdev/<sistema>`.
+O GitHub faz o trabalho pesado: **a cada tag, ele mesmo gera a imagem** e a guarda junto do repositório.
 
-- sem conta nem senha extra: o próprio GitHub Actions publica com o `GITHUB_TOKEN`
-- cada **tag do git** vira uma **tag da imagem**
-- a imagem aparece em *Packages*, na página do repositório
+:::::::::: {.flow .five}
+::: {.node}
+[✍️]{.icon}
 
-::: {.tagflow}
-\$ git tag 1.4.2 && git push \-\-tags
+[commit]{.t}
 
-[→ GitHub Actions roda o docker build]{.y}
-
-→ ghcr.io/uspdev/impressoras:1.4.2
+a gente escreve o código
 :::
+::: {.arr}
+→
 :::
-::: {}
-```yaml
-# .github/workflows/docker.yml (resumido)
-on:
-  push:
-    tags: ['*']
-jobs:
-  docker:
-    permissions:
-      packages: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: docker/build-push-action@v6
-        with:
-          push: true
-          tags: ghcr.io/${{ github.repository }}:${{ github.ref_name }}
-```
+::: {.node}
+[🔀]{.icon}
+
+[pull request]{.t}
+
+revisão e merge
 :::
-:::::
+::: {.arr}
+→
+:::
+::: {.node}
+[🏷️]{.icon}
+
+[tag]{.t}
+
+nova versão, ex.: `1.4.2`
+:::
+::: {.arr}
+→
+:::
+::: {.node .accent}
+[⚙️]{.icon}
+
+[build da imagem]{.t}
+
+GitHub Actions, automático
+:::
+::: {.arr}
+→
+:::
+::: {.node .prod}
+[🚀]{.icon}
+
+[produção]{.t}
+
+roda a imagem pronta
+:::
+::::::::::
+
+::: {.callout-box}
+A receita fica no próprio repositório, em `.github/workflows/docker.yml`.
+:::
+
+## Por que o GitHub, e não o Docker Hub?
+
+:::::: {.vs}
+::: {style="background:#f4f8fa;border:2px solid #dbe6ec"}
+[🐳 Docker Hub]{.head style="color:#14212b"}
+
+- mais uma conta e mais uma senha para gerenciar
+- quem pode publicar é configurado **fora** do GitHub
+- a imagem fica longe do código que a gerou
+- limita os downloads de quem não está logado
+:::
+::: {.good}
+[🐙 GitHub (GHCR)]{.head}
+
+- o código **já está** no GitHub: nada de conta nova
+- as permissões são as mesmas da organização **uspdev**
+- a imagem aparece na página do próprio repositório
+- o GitHub Actions publica sozinho, sem guardar senha
+:::
+::::::
 
 ## `composer install` rodando no boot do container de produção {.meme}
 
-![](https://media.giphy.com/media/NTur7XlVDUdqM/giphy.gif)
+![](img/gifs/NTur7XlVDUdqM.gif)
 
 [O Packagist caiu, a rede da unidade oscilou, e o container não sobe. Tudo sob controle.]{.caption}
 
@@ -411,7 +447,7 @@ jobs:
 
 ## Deploy da versão nova? `docker pull`. Deu ruim? Volta a tag. {.meme}
 
-![](https://media.giphy.com/media/3o7btNa0RUYa5E7iiQ/giphy.gif)
+![](img/gifs/3o7btNa0RUYa5E7iiQ.gif)
 
 # Imagens uspdev {.divider background-color="#1394AA"}
 
@@ -419,14 +455,14 @@ jobs:
 
 ## Eu instalando FreeTDS + `pdo_dblib` na mão pela quinta vez {.meme}
 
-![](https://media.giphy.com/media/HteV6g0QTNxp6/giphy.gif)
+![](img/gifs/HteV6g0QTNxp6.gif)
 
 ## uspdev/uspdev-php-apache
 
 :::::: {.layers-wrap}
 ::::: {.layers}
 ::: {.layer .l4}
-[seu sistema]{.t}
+[sistema uspdev]{.t}
 
 `COPY` do código + `composer install`
 :::
@@ -463,7 +499,7 @@ Uma camada sobre a imagem oficial do PHP com **o que a USP precisa**, já instal
 
 ## `FROM uspdev/uspdev-php-apache` e o replicado já conecta {.meme}
 
-![](https://media.giphy.com/media/3o7TKSjRrfIPjeiVyM/giphy.gif)
+![](img/gifs/3o7TKSjRrfIPjeiVyM.gif)
 
 ## Um Dockerfile de verdade: impressoras {.dense}
 
@@ -592,7 +628,7 @@ docker compose up --build
 
 ## Eu procurando o container do MySQL no servidor de produção {.meme}
 
-![](https://media.giphy.com/media/9J7tdYltWyXIY/giphy.gif)
+![](img/gifs/9J7tdYltWyXIY.gif)
 
 [Ele não está lá. O banco é da unidade.]{.caption}
 
@@ -640,13 +676,15 @@ Para implementar esse modelo, as etapas foram:
 
 ## Quando o deploy vira só trocar a tag {.meme}
 
-![](https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif)
+![](img/gifs/l0MYt5jPR6QX5pnqM.gif)
+
+[Para os corajosos: deixe o **deploy automático** na produção a cada nova tag. 😎]{.caption}
 
 ## Obrigado! {.thanks .nostretch}
 
 ::::: {.thanks-grid}
 ::: {.gif}
-![](https://media.giphy.com/media/26gsjCZpPolPr3sBy/giphy.gif)
+![](img/gifs/26gsjCZpPolPr3sBy.gif)
 :::
 ::: {.logo}
 ![](img/uspdev.png)
